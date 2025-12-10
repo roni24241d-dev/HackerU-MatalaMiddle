@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HackerU - פרויקט אמצע</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+    <a href="#content-area" class="visually-hidden-focusable p-3 bg-white text-dark position-absolute start-50 translate-middle-x">דלג לתוכן המרכזי</a>
+
+    <nav class="navbar navbar-expand-lg navbar-light navbar-custom sticky-top" aria-label="תפריט ראשי">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                Hacker<span>U</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="פתח תפריט ניווט">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#home">ראשי</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#courses">קורסים</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quiz">שאלון התאמה</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section" id="home">
+        <div class="container h-100">
+            <div class="row h-100 align-items-center justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <div class="hero-content-wrapper">
+                        <h1 class="hero-title">הכשרה להייטק <span>בסטנדרט בינלאומי</span></h1>
+                        <div class="hero-divider"></div>
+                        <p class="hero-subtitle">
+                            הצטרפו לאלפי בוגרים שכבר עובדים בתעשייה.<br>
+                            בחרו את המסלול המדויק לקריירה שלכם בעולמות הפיתוח, הסייבר והדיגיטל.
+                        </p>
+                        <a href="#courses" class="btn btn-hero mt-4">לצפייה בקורסים</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" id="content-area">
+        
+        <div class="section-header" id="courses">
+            <h2>מסלולי הלימוד שלנו</h2>
+            <div class="divider"></div>
+            <p class="text-muted mb-4">7 מסלולי הכשרה מובילים לדרישות התעשייה</p>
+
+            <div class="search-wrapper mx-auto">
+                <label for="searchInput" class="visually-hidden">חפש קורס</label>
+                <div class="input-group shadow-sm">
+                    <input type="text" id="searchInput" class="form-control search-input" placeholder="מה תרצו ללמוד היום? (למשל: סייבר, פיתוח...)" aria-label="חפש קורס">
+                    <button class="btn search-btn" type="button">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="content" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            </div>
+
+    </main>
+
+    <section class="quiz-section" id="quiz">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold">בדיקת התאמה ללימודים</h2>
+                        <p class="text-muted">ענו על השאלון הקצר לקבלת המלצה ראשונית</p>
+                    </div>
+
+                    <div class="quiz-container">
+                        <form id="lmsForm" novalidate>
+                            
+                            <div id="errorMsg" class="alert alert-danger d-none" role="alert">
+                                <i class="fas fa-exclamation-circle ms-2"></i> <span id="errorText">נא למלא את כל שדות החובה.</span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="q1_interest" class="form-label">1. מה הכי מעניין אותך?</label>
+                                <select class="form-select" id="q1_interest">
+                                    <option value="" selected disabled>בחר/י תשובה...</option>
+                                    <option value="tech">טכנולוגיה וקוד</option>
+                                    <option value="design">אסתטיקה ועיצוב</option>
+                                    <option value="data">מספרים ונתונים</option>
+                                    <option value="marketing">אנשים ושיווק</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="q2_hours" class="form-label">2. כמה שעות שבועיות תוכל/י להשקיע?</label>
+                                <input type="number" class="form-control" id="q2_hours" placeholder="הכנס מספר שעות">
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="q3_goal" class="form-label">3. מה המטרה המקצועית שלך?</label>
+                                <textarea class="form-control" id="q3_goal" rows="3" placeholder="פרט/י בקצרה..."></textarea>
+                            </div>
+
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-submit-quiz">
+                                    <i class="fas fa-paper-plane ms-2"></i> שלח תשובות וקבל המלצה
+                                </button>
+                            </div>
+                        </form>
+
+                        <div id="resultBox" class="result-box" role="alert">
+                            <i class="fas fa-check-circle fa-3x text-success mb-3" aria-hidden="true"></i>
+                            <h3 class="h4 mb-2">תודה! הנתונים נשמרו בהצלחה</h3>
+                            <p>על בסיס התשובות שלך, נראה שמסלול <strong id="recommendedCourse" class="text-success"></strong> יכול להתאים לך מאוד.</p>
+                            <button class="btn btn-sm btn-outline-success mt-2" id="resetBtn">מילוי מחדש</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <h5 class="text-white border-bottom pb-2 d-inline-block border-white">אודות המכללה</h5>
+                    <p class="mt-2 text-white">המרכז המוביל להכשרת והשמת עובדים למקצועות ההייטק והדיגיטל.</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="text-white border-bottom pb-2 d-inline-block border-white">ניווט מהיר</h5>
+                    <ul class="list-unstyled mt-2">
+                        <li><a href="#home" class="text-decoration-none text-white hover-gray">ראשי</a></li>
+                        <li><a href="#courses" class="text-decoration-none text-white hover-gray">קורסים</a></li>
+                        <li><a href="#quiz" class="text-decoration-none text-white hover-gray">שאלון התאמה</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="text-white border-bottom pb-2 d-inline-block border-white">מידע לסטודנט</h5>
+                    <ul class="list-unstyled mt-2">
+                        <li><a href="#" class="text-decoration-none text-white hover-gray">תקנון לימודים</a></li>
+                        <li><a href="#" class="text-decoration-none text-white hover-gray">הצהרת נגישות</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="faculty-note">
+            <div class="container">
+                <p class="mb-0 text-white">תוצר זה פותח עבור מטלת אמצע במסגרת קורס תכנות 3</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="resultModal" tabindex="-1" aria-labelledby="resultModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center p-4">
+          <div class="modal-header border-0 justify-content-center">
+            <h5 class="modal-title fw-bold text-success" id="resultModalLabel">
+                <i class="fas fa-check-circle me-2"></i>תודה! הנתונים נשמרו
+            </h5>
+          </div>
+          <div class="modal-body">
+            <p class="mb-2">על בסיס התשובות שלך, נראה שהמסלול הבא יכול להתאים לך מאוד:</p>
+            <h3 class="fw-bold text-primary my-3" id="modalRecommendation"></h3>
+            <p class="text-muted small">הנתונים נשלחו בהצלחה למערכת הלמידה.</p>
+          </div>
+          <div class="modal-footer border-0 justify-content-center">
+            <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal" id="closeModalBtn">סגירה ואיפוס</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="SCORM_API_wrapper.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
